@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, Сестренка! 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0410;
+    --neon-pink: #ff2d8a;
+    --neon-purple: #b026ff;
+    --gold: #ffd700;
+    --text: #f5e9f5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  section {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== ЭКРАН 1 ===== */
+  #screen1 { background: radial-gradient(circle at center, #2a0a30 0%, var(--bg) 70%); }
+
+  .lock-icon {
+    font-size: 60px;
+    filter: drop-shadow(0 0 20px var(--neon-pink));
+    animation: pulse-glow 2s infinite;
+    margin-bottom: 25px;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 15px var(--neon-pink)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 35px var(--neon-pink)); transform: scale(1.08); }
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 12px;
+    background: linear-gradient(45deg, #fff, var(--neon-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: clamp(14px, 2vw, 17px);
+    color: #c9a9d6;
+    margin-bottom: 35px;
+    font-weight: 300;
+  }
+
+  .login-box {
+    background: rgba(30, 10, 40, 0.6);
+    border: 1px solid rgba(255, 45, 138, 0.35);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 0 40px rgba(255, 45, 138, 0.15);
+  }
+  .login-box label {
+    display: block; text-align: left;
+    font-size: 13px; color: #c9a9d6;
+    margin-bottom: 6px; margin-top: 15px;
+  }
+  .login-box label:first-child { margin-top: 0; }
+  .login-box input {
+    width: 100%; padding: 12px 16px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; color: var(--text);
+    font-family: inherit; font-size: 15px;
+    outline: none; transition: border 0.3s;
+  }
+  .login-box input:focus { border-color: var(--neon-pink); }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 38px; margin-top: 25px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    color: #fff; border: none; border-radius: 50px;
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(255, 45, 138, 0.4);
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 40px rgba(255, 45, 138, 0.8); }
+
+  .error-msg { color: #ff6b6b; font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+  /* ===== ЭКРАН 2 ===== */
+  #screen2 { background: radial-gradient(circle at top, #3a0a40 0%, var(--bg) 75%); }
+
+  .big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 100px);
+    line-height: 1.1;
+    background: linear-gradient(45deg, #fff 10%, var(--neon-pink) 50%, var(--neon-purple) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,45,138,0.5));
+    margin-bottom: 10px;
+  }
+  .name-highlight {
+    display: block; font-style: italic;
+    font-size: clamp(52px, 12vw, 130px);
+  }
+  .date-badge {
+    margin: 25px 0; font-size: 18px;
+    letter-spacing: 4px; color: var(--gold); text-transform: uppercase;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 40px; font-size: 28px;
+    animation: bounce 2s infinite; color: var(--neon-pink);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+  }
+
+  /* ===== ЭКРАН 3 — РАЗБРОСАННЫЕ ФОТО ===== */
+  #screen3 {
+    background: radial-gradient(circle at center, #2a0a30 0%, var(--bg) 70%);
+    overflow: hidden;
+    padding: 40px 10px;
+  }
+
+  .photo-field {
+    position: relative;
+    width: 100%;
+    max-width: 1250px;
+    height: 740px;
+    margin: 20px auto 0;
+  }
+
+  .photo-card {
+    position: absolute;
+    width: var(--w, 170px);
+    background: #fff;
+    padding: 8px 8px 38px;
+    border-radius: 5px;
+    box-shadow: 0 12px 34px rgba(0,0,0,0.6), 0 0 18px rgba(255,45,138,0.18);
+    cursor: pointer;
+    transition: all 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: center;
+    will-change: transform, opacity;
+    z-index: 1;
+    left: 0;
+    top: 0;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: var(--img-h, 150px);
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .photo-card .caption {
+    position: absolute;
+    bottom: 9px; left: 0; right: 0;
+    text-align: center;
+    color: #444;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px;
+  }
+
+  .photo-card.animating {
+    animation: photo-scatter 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  }
+
+  @keyframes photo-scatter {
+    0% {
+      opacity: 0;
+      transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.2);
+    }
+    55% { opacity: 1; }
+    100% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) rotate(var(--rot)) scale(1);
+    }
+  }
+
+  #screen3 .photo-field { opacity: 0; transition: opacity 0.6s ease; }
+  #screen3.visible .photo-field { opacity: 1; }
+
+  .photo-card:hover {
+    transform: translate(var(--x), var(--y)) rotate(0deg) scale(1.15) !important;
+    z-index: 100;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 60px rgba(255,45,138,0.75);
+    animation-play-state: paused;
+  }
+
+  .photo-card.active {
+    transform: translate(var(--x), var(--y)) rotate(0deg) scale(1.15) !important;
+    z-index: 100;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 60px rgba(255,45,138,0.75);
+  }
+
+  .photo-card.idle {
+    animation: photo-float 7s ease-in-out infinite;
+  }
+  @keyframes photo-float {
+    0%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--rot)); }
+    50% { transform: translate(calc(var(--x) + 5px), calc(var(--y) - 7px)) rotate(calc(var(--rot) + 1.5deg)); }
+  }
+
+  .photo-hint {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #a78aaf;
+    letter-spacing: 1px;
+  }
+
+  /* ===== ЭКРАН 4 — ВИДЕО ===== */
+  #screen4 { background: radial-gradient(circle, #2a0a30 0%, var(--bg) 70%); }
+  .video-wrapper {
+    position: relative; width: 100%; max-width: 700px;
+    aspect-ratio: 16/9; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(255,45,138,0.3);
+    border: 1px solid rgba(255,45,138,0.4);
+    cursor: pointer;
+    background: #000;
+  }
+  .video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85px; height: 85px; border-radius: 50%;
+    background: rgba(255,45,138,0.9);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #fff;
+    box-shadow: 0 0 40px rgba(255,45,138,0.9);
+    animation: pulse-glow 2s infinite;
+    padding-left: 5px;
+    pointer-events: none;
+  }
+
+  /* Кнопка увеличения видео */
+  .video-fullscreen-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 1px solid rgba(255,45,138,0.6);
+    box-shadow: 0 0 20px rgba(255,45,138,0.5);
+    transition: all 0.3s;
+    z-index: 20;
+  }
+  .video-fullscreen-btn:hover {
+    background: rgba(255,45,138,0.85);
+    transform: scale(1.1);
+  }
+
+  /* ===== ЭКРАН 5 ===== */
+  #screen5 { background: radial-gradient(circle at top, #1a0a25 0%, var(--bg) 75%); }
+  .letter {
+    max-width: 650px;
+    background: linear-gradient(160deg, rgba(40,15,50,0.85), rgba(20,5,30,0.9));
+    border: 1px solid rgba(255,45,138,0.3);
+    border-radius: 22px;
+    padding: clamp(30px, 6vw, 55px) clamp(20px, 5vw, 50px);
+    box-shadow: 0 0 60px rgba(255,45,138,0.2);
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+  .letter::before, .letter::after {
+    content: '❤'; position: absolute;
+    font-size: 22px; color: var(--neon-pink); opacity: 0.7;
+  }
+  .letter::before { top: 18px; left: 22px; }
+  .letter::after { bottom: 18px; right: 22px; }
+
+  .letter-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15px, 2.4vw, 18px);
+    line-height: 1.9; color: #ecdcf2;
+    text-align: left; white-space: pre-line;
+  }
+  .letter-text .em { color: var(--neon-pink); font-style: italic; }
+  .signature {
+    margin-top: 30px; text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 20px; color: var(--gold);
+  }
+
+  /* ===== ЭКРАН 6 ===== */
+  #screen6 { background: radial-gradient(circle, #35082a 0%, var(--bg) 75%); }
+  .cake-container {
+    font-size: clamp(90px, 20vw, 160px);
+    margin: 20px 0 10px;
+    filter: drop-shadow(0 0 40px rgba(255,215,0,0.6));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .final-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 60px);
+    background: linear-gradient(45deg, #fff, var(--gold));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 25px rgba(255,215,0,0.5));
+    margin-bottom: 20px;
+  }
+  .final-sub {
+    font-size: clamp(14px, 2.2vw, 18px);
+    color: #d8bce0; max-width: 520px;
+    line-height: 1.8; margin-bottom: 35px;
+  }
+  .footer-note { margin-top: 70px; font-size: 13px; color: #7a5a85; letter-spacing: 2px; }
+  .candle-flame { display: inline-block; transition: all 0.6s; }
+  .candle-flame.out { opacity: 0; transform: scale(0); filter: blur(20px); }
+
+  /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+  @media (max-width: 900px) {
+    .photo-field { height: 920px; }
+  }
+  @media (max-width: 600px) {
+    .photo-field { height: 1100px; }
+  }
+  @media (max-width: 480px) {
+    .login-box { padding: 28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- ===== ЭКРАН 1 ===== -->
+<section id="screen1">
+  <div class="fade-in visible">
+    <div class="lock-icon">🔐</div>
+    <h1 class="section-title">Вход в мир Кати</h1>
+    <p class="subtitle">Особенное место, только для тебя 💕</p>
+
+    <div class="login-box">
+      <label>Имя</label>
+      <input type="text" id="nameInput" placeholder="Введи своё имя">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="Подсказка: сколько тебе лет?" inputmode="numeric">
+      <button class="btn" id="loginBtn" style="width:100%;">Открыть сюрприз 🎁</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ЭКРАН 2 ===== -->
+<section id="screen2" class="fade-in">
+  <h1 class="big-title">С Днём Рождения<span class="name-highlight">Сестренка ❤</span></h1>
+  <div class="date-badge">✦ 21 год ✦</div>
+  <p class="subtitle" style="max-width:500px;">Сегодня всё для тебя. Пусть этот год будет самым ярким, счастливым и незабываемым!</p>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- ===== ЭКРАН 3 — РАЗБРОСАННЫЕ ФОТО ===== -->
+<section id="screen3" class="fade-in">
+  <h2 class="section-title">Наши воспоминания</h2>
+  <p class="subtitle">Моменты, которые мы бережём ❤</p>
+
+  <div class="photo-field" id="photoField">
+    <div class="photo-card">
+      <img src="1.jpg" alt="">
+      <p class="caption">Наши лучшие детские моменты</p>
+    </div>
+    <div class="photo-card">
+      <img src="2.jpg" alt="">
+      <p class="caption">Первый выпускной</p>
+    </div>
+    <div class="photo-card">
+      <img src="3.jpg" alt="">
+      <p class="caption">Наше путешествие</p>
+    </div>
+    <div class="photo-card">
+      <img src="4.jpg" alt="">
+      <p class="caption">Яркие эмоции</p>
+    </div>
+    <div class="photo-card">
+      <img src="5.jpg" alt="">
+      <p class="caption">Запоминающие дни</p>
+    </div>
+    <div class="photo-card">
+      <img src="6.jpg" alt="">
+      <p class="caption">Тёплые вечера</p>
+    </div>
+    <div class="photo-card">
+      <img src="7.jpg" alt="">
+      <p class="caption">Вместе навсегда</p>
+    </div>
+    <div class="photo-card">
+      <img src="8.jpg" alt="">
+      <p class="caption">Счастье рядом</p>
+    </div>
+    <div class="photo-card">
+      <img src="9.jpg" alt="">
+      <p class="caption">Радостные моменты</p>
+    </div>
+    <div class="photo-card">
+      <img src="10.jpg" alt="">
+      <p class="caption">Люблю!</p>
+    </div>
+  </div>
+
+  <p class="photo-hint">✨ Наведи на фото, чтобы рассмотреть ✨</p>
+</section>
+
+<!-- ===== ЭКРАН 4 — ВИДЕО ===== -->
+<section id="screen4" class="fade-in">
+  <h2 class="section-title">Специальное видео</h2>
+  <p class="subtitle">Для самой классной сестры 💫</p>
+
+  <div class="video-wrapper" id="videoWrapper">
+    <video id="myVideo" playsinline preload="metadata" poster="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&q=80">
+      <source src="Sister.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео 😢
+    </video>
+    <div class="play-btn" id="playBtn">▶</div>
+    <div class="video-fullscreen-btn" id="fullscreenBtn" title="Увеличить видео">⛶</div>
+  </div>
+
+  <p class="subtitle" style="margin-top:20px;font-size:13px;">(Холодное сердце 2 - 15:30-15:50)</p>
+</section>
+
+<!-- ===== ЭКРАН 5 ===== -->
+<section id="screen5" class="fade-in">
+  <h2 class="section-title">Письмо от меня</h2>
+  <p class="subtitle">Написано от всего сердца</p>
+
+  <div class="letter">
+    <div class="letter-text" id="letterText">
+Дорогая Катя!
+
+21 год — это крутая цифра. Ты уже совсем взрослая, но для меня ты всегда остаёшься той самой маленькой сестрёнкой, которую хочется оберегать.
+
+Спасибо, что ты есть. За твой смех, за поддержку, за все наши ссоры и примирения. За то, что ты — это ты.
+
+Я желаю тебе огромного счастья, любви, вдохновения и смелости мечтать по-крупному. Пусть всё, что ты загадаешь сегодня, обязательно сбудется!
+
+<span class="em">С Днём Рождения, моя любимая сестра! ❤</span>
+    </div>
+    <div class="signature">Твоя Сестра Лиза.</div>
+  </div>
+</section>
+
+<!-- ===== ЭКРАН 6 ===== -->
+<section id="screen6" class="fade-in">
+  <div class="cake-container"><span class="candle-flame" id="flame">🕯️</span>🎂</div>
+  <h2 class="final-title">Спасибо, что ты есть!</h2>
+  <p class="final-sub">Пусть все твои желания сбудутся. Ты этого достойна. <br>Нажми на кнопку и загадай самое заветное ✨</p>
+  <button class="btn" id="finalBtn">ЗАДУТЬ СВЕЧУ 🎉</button>
+  <div class="footer-note">Сделано с любовью для Кати 💕</div>
+</section>
+
+<script>
+/* =====================================================
+   1. ЛОГИКА ВХОДА
+===================================================== */
+const loginBtn = document.getElementById('loginBtn');
+const errorMsg = document.getElementById('errorMsg');
+
+function tryLogin() {
+  const name = document.getElementById('nameInput').value.trim();
+  const pass = document.getElementById('passInput').value.trim();
+
+  if (!name) { errorMsg.textContent = 'Пожалуйста, введи своё имя 😊'; return; }
+  if (pass !== '21') { errorMsg.textContent = 'Неверный пароль. Подсказка: сколько лет имениннице? 😉'; return; }
+
+  errorMsg.textContent = '';
+  fireConfetti();
+  setTimeout(() => {
+    document.getElementById('screen1').style.display = 'none';
+    document.getElementById('screen2').scrollIntoView({ behavior: 'smooth' });
+    revealSections();
+  }, 800);
+}
+loginBtn.addEventListener('click', tryLogin);
+document.getElementById('passInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('passInput').focus(); });
+
+/* =====================================================
+   2. ПОЯВЛЕНИЕ СЕКЦИЙ
+===================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+function revealSections() {
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+revealSections();
+
+/* =====================================================
+   3. КОНФЕТТИ
+===================================================== */
+function fireConfetti() {
+  confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ['#ff2d8a', '#b026ff', '#ffd700', '#ffffff'] });
+}
+
+/* =====================================================
+   4. РАЗБРОСАННЫЕ ФОТОГРАФИИ
+   — при прокрутке фото фиксируются в разбросанных позициях
+   — анимация разлёта проигрывается только один раз
+===================================================== */
+const photoField = document.getElementById('photoField');
+const photos = Array.from(photoField.querySelectorAll('.photo-card'));
+
+function isMobile() { return window.innerWidth < 600; }
+
+const layoutPositions = [
+  { x: 2,  y: 3  },
+  { x: 24, y: 8  },
+  { x: 47, y: 2  },
+  { x: 70, y: 6  },
+  { x: 86, y: 14 },
+  { x: 6,  y: 36 },
+  { x: 30, y: 34 },
+  { x: 55, y: 38 },
+  { x: 78, y: 32 },
+  { x: 28, y: 66 }
+];
+
+const sizes = [
+  { w: 170, h: 150 },
+  { w: 150, h: 130 },
+  { w: 180, h: 160 },
+  { w: 160, h: 140 },
+  { w: 145, h: 125 },
+  { w: 175, h: 155 },
+  { w: 155, h: 135 },
+  { w: 170, h: 150 },
+  { w: 150, h: 130 },
+  { w: 180, h: 160 }
+];
+
+function randomRot(min = -16, max = 16) {
+  return (Math.random() * (max - min) + min).toFixed(1) + 'deg';
+}
+
+function randomStart() {
+  const angle = Math.random() * Math.PI * 2;
+  const dist = 250 + Math.random() * 250;
+  return { x: Math.cos(angle) * dist + 'px', y: Math.sin(angle) * dist + 'px' };
+}
+
+function layoutPhotos() {
+  const fieldRect = photoField.getBoundingClientRect();
+  const fieldW = fieldRect.width;
+  const fieldH = fieldRect.height;
+  const mobile = isMobile();
+
+  photos.forEach((card, i) => {
+    const pos = layoutPositions[i];
+    const sz = mobile
+      ? { w: sizes[i].w * 0.72, h: sizes[i].h * 0.72 }
+      : sizes[i];
+
+    let xPct = pos.x;
+    let yPct = pos.y;
+    if (mobile) {
+      xPct = (i % 2 === 0) ? 4 : 52;
+      yPct = Math.floor(i / 2) * 20;
+    }
+
+    const cardW = sz.w;
+    const cardH = sz.h + 46;
+    let px = (fieldW * xPct) / 100;
+    let py = (fieldH * yPct) / 100;
+    px = Math.min(px, fieldW - cardW - 4);
+    py = Math.min(py, fieldH - cardH - 4);
+    px = Math.max(px, 4);
+    py = Math.max(py, 4);
+
+    card.style.setProperty('--w', sz.w + 'px');
+    card.style.setProperty('--img-h', sz.h + 'px');
+    card.style.setProperty('--x', px + 'px');
+    card.style.setProperty('--y', py + 'px');
+    card.style.setProperty('--rot', randomRot());
+
+    const st = randomStart();
+    card.style.setProperty('--start-x', st.x);
+    card.style.setProperty('--start-y', st.y);
+  });
+}
+
+/* Запуск разлёта — только один раз */
+let scatterPlayed = false;
+function playScatterOnce() {
+  if (scatterPlayed) return;
+  scatterPlayed = true;
+
+  photos.forEach(card => {
+    card.classList.remove('idle', 'active', 'animating');
+    void card.offsetWidth;
+    card.classList.add('animating');
+  });
+
+  setTimeout(() => {
+    photos.forEach((card, i) => {
+      card.classList.add('idle');
+      card.style.animationDelay = (i * 0.4) + 's';
+    });
+  }, 1250);
+}
+
+/* Первичная раскладка — фото сразу разбросаны */
+layoutPhotos();
+
+/* При ресайзе — пересчитываем позиции, но НЕ запускаем разлёт заново */
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    layoutPhotos();
+    // если фото уже были разбросаны, оставляем их на месте (idle)
+    if (scatterPlayed) {
+      photos.forEach((card, i) => {
+        card.classList.remove('animating');
+        card.classList.add('idle');
+      });
+    }
+  }, 250);
+});
+
+/* При появлении секции на экране — проигрываем разлёт ОДИН РАЗ */
+const photoSection = document.getElementById('screen3');
+const photoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      layoutPhotos();
+      playScatterOnce();
+    }
+  });
+}, { threshold: 0.2 });
+
+photoObserver.observe(photoSection);
+
+/* Клик по фото (тач) — увеличение */
+photos.forEach((card) => {
+  card.addEventListener('click', (e) => {
+    if (card.classList.contains('active')) {
+      card.classList.remove('active');
+      card.classList.add('idle');
+    } else {
+      photos.forEach(p => p.classList.remove('active'));
+      card.classList.add('active');
+      card.classList.remove('idle');
+    }
+  });
+});
+
+/* =====================================================
+   5. ФИНАЛЬНЫЙ СЮРПРИЗ
+===================================================== */
+document.getElementById('finalBtn').addEventListener('click', () => {
+  document.getElementById('flame').classList.add('out');
+
+  const duration = 4000;
+  const end = Date.now() + duration;
+
+  (function frame() {
+    confetti({ particleCount: 8, angle: 60, spread: 70, origin: { x: 0 }, colors: ['#ff2d8a','#ffd700','#b026ff'] });
+    confetti({ particleCount: 8, angle: 120, spread: 70, origin: { x: 1 }, colors: ['#ff2d8a','#ffd700','#b026ff'] });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+
+  confetti({ particleCount: 250, spread: 160, origin: { y: 0.4 }, colors: ['#ff2d8a','#ffd700','#b026ff','#fff'] });
+});
+
+/* =====================================================
+   6. ВИДЕО — без alert, с полноэкранным режимом
+===================================================== */
+const myVideo = document.getElementById('myVideo');
+const playBtn = document.getElementById('playBtn');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+myVideo.addEventListener('error', () => {
+  console.error('❌ Видео не загрузилось. Проверь, что файл Sister.mp4 лежит рядом с index.html и это формат MP4 (H.264).');
+  playBtn.style.display = 'flex';
+  playBtn.textContent = '⚠️';
+});
+
+playBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  myVideo.play().catch(err => {
+    console.warn('Не удалось запустить видео:', err);
+  });
+  playBtn.style.display = 'none';
+});
+
+myVideo.addEventListener('click', () => {
+  if (myVideo.paused) {
+    myVideo.play();
+    playBtn.style.display = 'none';
+  } else {
+    myVideo.pause();
+    playBtn.style.display = 'flex';
+  }
+});
+
+myVideo.addEventListener('ended', () => {
+  playBtn.style.display = 'flex';
+  playBtn.textContent = '▶';
+});
+
+myVideo.addEventListener('play', () => {
+  playBtn.style.display = 'none';
+});
+
+myVideo.addEventListener('loadedmetadata', () => {
+  playBtn.style.display = 'flex';
+  playBtn.textContent = '▶';
+});
+
+/* Полноэкранный режим для видео */
+function openFullscreen() {
+  if (myVideo.requestFullscreen) {
+    myVideo.requestFullscreen();
+  } else if (myVideo.webkitEnterFullscreen) {
+    // iOS Safari
+    myVideo.webkitEnterFullscreen();
+  } else if (myVideo.webkitRequestFullscreen) {
+    myVideo.webkitRequestFullscreen();
+  } else if (myVideo.msRequestFullscreen) {
+    myVideo.msRequestFullscreen();
+  }
+}
+
+fullscreenBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  openFullscreen();
+});
+
+/* Двойной клик по видео — тоже увеличить */
+myVideo.addEventListener('dblclick', () => {
+  openFullscreen();
+});
+
+/* =====================================================
+   7. ФОНОВЫЕ ЧАСТИЦЫ
+===================================================== */
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+    this.y = Math.random() * canvas.height;
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height + 20;
+    this.size = Math.random() * 2.5 + 0.8;
+    this.speedY = -(Math.random() * 0.6 + 0.2);
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.6 + 0.2;
+    this.color = Math.random() > 0.5 ? '255,45,138' : '176,38,255';
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    if (this.y < -10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = `rgba(${this.color},0.9)`;
+    ctx.fill();
+  }
+}
+for (let i = 0; i < 90; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+</body>
+</html>
